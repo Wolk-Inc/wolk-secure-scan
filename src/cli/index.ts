@@ -6,8 +6,14 @@ const program = new Command()
 
 program
   .requiredOption('-t, --target <path>')
-  .action(async ({ target }) => {
+  .option('--format <format>', 'markdown or json', 'markdown')
+  .action(async ({ target, format }) => {
     const findings = await scanFile(target)
+    if (format === 'json') {
+      console.log(JSON.stringify({ findings }, null, 2))
+      return
+    }
+
     console.log(toMarkdown(findings))
   })
 
